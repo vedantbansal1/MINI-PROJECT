@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-building-forecast-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: FRONTEND_ORIGINS
+        sync: false
